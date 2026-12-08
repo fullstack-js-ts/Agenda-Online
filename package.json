@@ -1,30 +1,24 @@
 {
-  "name": "secao11",
+  "name": "agenda-online",
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
-
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon server.js --ignore public --ignore frontend",
     "dev": "webpack -w"
   },
-
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/udemy-web-fullstack/curso-js-ts.git"
+    "url": "https://github.com/udemy-web-fullstack/ProjAgenda-MV-Linux.git"
   },
-
   "keywords": [],
   "author": "",
   "license": "ISC",
-
   "bugs": {
-    "url": "https://github.com/udemy-web-fullstack/curso-js-ts/issues"
+    "url": "https://github.com/udemy-web-fullstack/ProjAgenda-MV-Linux/issues"
   },
-
-  "homepage": "https://github.com/udemy-web-fullstack/curso-js-ts#readme",
-
+  "homepage": "https://github.com/udemy-web-fullstack/ProjAgenda-MV-Linux#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "connect-flash": "^0.1.1",
@@ -40,13 +34,13 @@
     "regenerator-runtime": "^0.14.1",
     "validator": "^13.15.35"
   },
-
   "devDependencies": {
     "@babel/cli": "^7.28.6",
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.2",
     "babel-loader": "^10.1.1",
     "css-loader": "^7.1.4",
+    "mini-css-extract-plugin": "^2.10.2",
     "nodemon": "^3.1.14",
     "style-loader": "^4.0.0",
     "webpack": "^5.106.1",

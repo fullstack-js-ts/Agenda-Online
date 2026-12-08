@@ -1,19 +1,69 @@
-# 📔 Projeto Agenda 2026
+# Agenda 2026
 
-Este é um projeto de agenda desenvolvido durante o curso de JavaScript e TypeScript do Luiz Otávio Miranda.
+Aplicação web de gerenciamento de contatos, desenvolvida durante o curso de JavaScript e TypeScript de Luiz Otávio Miranda, com melhorias e atualizações realizadas posteriormente como parte dos estudos de Ciência da Computação.
 
-## 🚀 Status: Concluído e Hospedado!
-O projeto foi migrado com sucesso da Google Cloud para a **DigitalOcean** e está totalmente funcional.
+## Status do projeto
 
-### 🛠 Tecnologias Utilizadas:
-* **Backend:** Node.js, Express
-* **Banco de Dados:** MongoDB (NoSQL) com Mongoose
-* **Servidor Web:** Nginx (Proxy Reverso)
-* **Gerenciador de Processos:** PM2
-* **Segurança:** SSL/HTTPS via Certbot
+**Concluído e hospedado**, com melhorias contínuas no código e na segurança.
 
-### 🔗 Link do Projeto:
-Você pode acessar a agenda online aqui: [https://agenda.magnovgomes.me/]
+Projeto originalmente desenvolvido durante o curso e posteriormente atualizado, modernizado e migrado para infraestrutura própria na Microsoft Azure.
 
----
-*Projeto desenvolvido por Magno Vargas Gomes como parte dos estudos de Ciência da Computação.*
+## Tecnologias utilizadas
+
+- **Backend:** Node.js e Express
+- **Banco de dados:** MongoDB Atlas e Mongoose
+- **Frontend:** JavaScript, EJS, HTML5 e CSS3
+- **Estilização:** Bootstrap
+- **Empacotamento:** Webpack e Babel
+- **Autenticação:** bcryptjs
+- **Gerenciamento de sessões:** Express Session e Connect Mongo
+- **Segurança:** Helmet, proteção CSRF e validação de dados
+- **Servidor web:** Nginx
+- **Gerenciador de processos:** PM2
+- **Infraestrutura:** Microsoft Azure
+- **HTTPS:** Certbot / Let's Encrypt
+
+## Funcionalidades
+
+- Cadastro e autenticação de usuários.
+- Criptografia de senhas com bcryptjs.
+- Gerenciamento de sessões de usuários.
+- Cadastro de contatos.
+- Consulta e edição de contatos.
+- Exclusão de contatos com confirmação.
+- Validação dos dados dos formulários.
+- Isolamento dos contatos por usuário autenticado.
+- Proteção das rotas privadas.
+- Proteção contra requisições CSRF.
+
+## Segurança
+
+Foram implementadas melhorias de segurança, incluindo:
+
+- Senhas armazenadas com hash.
+- Regeneração da sessão após autenticação.
+- Cookies de sessão com configurações de segurança.
+- Controle de acesso aos contatos por proprietário.
+- Proteção das operações de edição e exclusão.
+- Cabeçalhos de segurança HTTP com Helmet.
+- Configuração de Content Security Policy (CSP).
+
+## Hospedagem
+
+Aplicação hospedada em servidor Ubuntu na Microsoft Azure, utilizando:
+
+- Nginx como proxy reverso.
+- Node.js e Express para execução da aplicação.
+- PM2 para gerenciamento do processo.
+- MongoDB Atlas como banco de dados.
+- Certbot para configuração do HTTPS.
+
+## Acesso ao projeto
+
+**Aplicação online:** https://agenda.magnovgomes.me/
+
+## Autor
+
+Desenvolvido por **Magno Vargas Gomes**, como parte dos estudos e projetos práticos em Desenvolvimento de Software e Ciência da Computação.
+
+Projeto baseado nos conhecimentos adquiridos no curso de JavaScript e TypeScript de Luiz Otávio Miranda, com implementação de melhorias próprias.

@@ -1,4 +1,4 @@
-import validator from 'validator';
+import validator from "validator";
 
 export default class Contato {
   constructor(formClass) {
@@ -12,7 +12,7 @@ export default class Contato {
   events() {
     if (!this.form) return;
 
-    this.form.addEventListener('submit', e => {
+    this.form.addEventListener("submit", (e) => {
       e.preventDefault();
       this.validate(e);
     });
@@ -22,42 +22,33 @@ export default class Contato {
     const el = e.target;
 
     const nome = el.querySelector('input[name="nome"]');
-    const sobrenome = el.querySelector('input[name="sobrenome"]');
     const email = el.querySelector('input[name="email"]');
     const telefone = el.querySelector('input[name="telefone"]');
 
-    let error = false;
+    if (!nome || !email || !telefone) return;
 
-    // Nome obrigatório
-    if (!nome.value.trim()) {
-      alert('Nome é obrigatório.');
-      error = true;
+    const nomeValue = nome.value.trim();
+    const emailValue = email.value.trim();
+    const telefoneValue = telefone.value.trim();
+
+    if (!nomeValue) {
+      alert("Nome é obrigatório.");
+      nome.focus();
+      return;
     }
 
-    // Sobrenome opcional (mas pode validar tamanho se quiser)
-    if (sobrenome.value && sobrenome.value.length < 2) {
-      alert('Sobrenome precisa ter pelo menos 2 caracteres.');
-      error = true;
+    if (emailValue && !validator.isEmail(emailValue)) {
+      alert("E-mail inválido.");
+      email.focus();
+      return;
     }
 
-    // Email opcional, mas se tiver precisa ser válido
-    if (email.value && !validator.isEmail(email.value)) {
-      alert('E-mail inválido.');
-      error = true;
+    if (!emailValue && !telefoneValue) {
+      alert("Informe pelo menos um contato: e-mail ou telefone.");
+      email.focus();
+      return;
     }
 
-    // Telefone opcional, mas pelo menos um contato precisa existir
-    if (!email.value && !telefone.value) {
-      alert('Informe pelo menos um contato: e-mail ou telefone.');
-      error = true;
-    }
-
-    // Telefone simples (apenas números e tamanho mínimo)
-    if (telefone.value && telefone.value.length < 8) {
-      alert('Telefone inválido.');
-      error = true;
-    }
-
-    if (!error) el.submit();
+    el.submit();
   }
 }

@@ -1,4 +1,4 @@
-import validator from 'validator';
+import validator from "validator";
 
 export default class Login {
   constructor(formClass) {
@@ -10,8 +10,9 @@ export default class Login {
   }
 
   events() {
-    if(!this.form) return;
-    this.form.addEventListener('submit', e => {
+    if (!this.form) return;
+
+    this.form.addEventListener("submit", (e) => {
       e.preventDefault();
       this.validate(e);
     });
@@ -21,19 +22,31 @@ export default class Login {
     const el = e.target;
     const emailInput = el.querySelector('input[name="email"]');
     const passwordInput = el.querySelector('input[name="password"]');
-    let error = false;
 
-    if(!validator.isEmail(emailInput.value)) {
-      alert('Você digitou um E-mail inválido!');
-      error = true;
-    }
-    
-    if(passwordInput.value.length < 3 || passwordInput.value.length > 20) {
-      alert('A senha precisa ter entre 3 e 20 caracteres.');
-      error = true;
+    if (!emailInput || !passwordInput) return;
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!validator.isEmail(email)) {
+      alert("Você digitou um E-mail inválido!");
+      emailInput.focus();
+      return;
     }
 
-    if(!error) el.submit();
+    const isCadastro = el.matches(".form-cadastro");
+    const minimo = isCadastro ? 8 : 1;
+
+    if (password.length < minimo || password.length > 20) {
+      alert(
+        isCadastro
+          ? "A senha precisa ter entre 8 e 20 caracteres."
+          : "A senha precisa ter entre 1 e 20 caracteres.",
+      );
+      passwordInput.focus();
+      return;
+    }
+
+    el.submit();
   }
 }
-

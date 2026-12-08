@@ -1,0 +1,55 @@
+/*!*********************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./frontend/assets/css/style.css ***!
+  \*********************************************************************************/
+body {
+  background-image: url(/assets/img/img1.jpg) !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.content-box {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  padding: 40px !important;
+  border-radius: 20px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3) !important;
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
+
+.content-box h1, 
+.content-box h2, 
+.content-box p, 
+.content-box table, 
+.content-box label,
+.content-box td,
+.content-box th {
+  color: #333 !important; 
+  text-shadow: none;
+}
+
+.content-box a {
+  color: #0056b3 !important;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.content-box a:hover {
+  text-decoration: underline;
+}
+
+.content-box a.text-danger {
+  color: #dc3545 !important; 
+}
+
+.navbar {
+  margin-bottom: 0 !important;
+}
+
+
+
+/*# sourceMappingURL=main.css.map*/

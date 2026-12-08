@@ -1,38 +1,53 @@
 <%- include('includes/head') %>
-<%- include('includes/nav') %>
+  <%- include('includes/nav') %>
 
-<div class="container">
-  <div class="row">
-    <div class="col-lg-2"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-2"></div>
 
-    <div class="col-lg-8 my-3 content-box"> 
-      <h1 class="text-center">Agenda 2026</h1>
-      <p class="text-center lead">Agende conosco através dos contatos abaixo.</p>
+        <div class="col-lg-8 my-3 content-box">
+          <h1 class="text-center">Agenda 2026</h1>
+          <p class="text-center lead">Agende conosco através dos contatos abaixo.</p>
 
-      <%- include('includes/messages') %>
+          <%- include('includes/messages') %>
 
-      <% if(contatos.length > 0) { %>
-      <div class="responsive-table">
-        <table class="table my-3">
-          <% contatos.forEach(contato => { %>
-          <tr>
-            <td><%= contato.nome %></td>
-            <td><%= contato.sobrenome %></td>
-            <td><%= contato.telefone %></td>
-            <td><%= contato.email %></td>
-            <td><a href="/contato/index/<%= contato._id %>">Editar</a></td>
-            <td><a class="text-danger" href="/contato/delete/<%= contato._id %>">Excluir</a></td>
-          </tr>
-          <% }); %>
-        </table>
+            <% if(contatos.length> 0) { %>
+              <div class="responsive-table">
+                <table class="table my-3">
+                  <% contatos.forEach(contato=> { %>
+                    <tr>
+                      <td>
+                        <%= contato.nome %>
+                      </td>
+                      <td>
+                        <%= contato.sobrenome %>
+                      </td>
+                      <td>
+                        <%= contato.telefone %>
+                      </td>
+                      <td>
+                        <%= contato.email %>
+                      </td>
+                      <td><a href="/contato/index/<%= contato._id %>">Editar</a></td>
+                      <td>
+                        <form action="/contato/delete/<%= contato._id %>" method="POST" class="form-delete">
+                          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                          <button type="submit" class="btn btn-link text-danger p-0">
+                            Excluir
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                    <% }); %>
+                </table>
+              </div>
+              <% } else { %>
+                <p class="text-center lead">Não existem contatos na sua agenda.</p>
+                <% } %>
+        </div>
+
+        <div class="col-lg-2"></div>
       </div>
-      <% } else { %>
-        <p class="text-center lead">Não existem contatos na sua agenda.</p>
-      <% } %>
     </div>
 
-    <div class="col-lg-2"></div>
-  </div>
-</div>
-    
-<%- include('includes/footer') %>
+    <%- include('includes/footer') %>

@@ -1,13 +1,22 @@
-const mongoose = require('mongoose');
-const validator = require('validator');
-const bcryptjs = require('bcryptjs');
+const mongoose = require("mongoose");
+const validator = require("validator");
+const bcryptjs = require("bcryptjs");
 
 const LoginSchema = new mongoose.Schema({
-  email: { type: String, required: true },
-  password: { type: String, required: true }
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+    lowercase: true,
+  },
+  password: {
+    type: String,
+    required: true,
+  },
 });
 
-const LoginModel = mongoose.model('Login', LoginSchema);
+const LoginModel = mongoose.model("Login", LoginSchema);
 
 class Login {
   constructor(body) {
@@ -16,66 +25,95 @@ class Login {
     this.user = null;
   }
 
-  async login() {
-    this.valida();
-    if(this.errors.length > 0) return;
-    this.user = await LoginModel.findOne({ email: this.body.email });
+  cleanUp() {
+    const email =
+      typeof this.body.email === "string"
+        ? this.body.email.trim().toLowerCase()
+        : "";
 
-    if(!this.user) {
-      this.errors.push('Usuário não existe.');
+    const password =
+      typeof this.body.password === "string" ? this.body.password : "";
+
+    this.body = { email, password };
+  }
+
+  validaEmail() {
+    if (!validator.isEmail(this.body.email)) {
+      this.errors.push("E-mail inválido.");
+    }
+  }
+
+  validaLogin() {
+    this.cleanUp();
+    this.validaEmail();
+
+    if (!this.body.password || this.body.password.length > 20) {
+      this.errors.push("Senha inválida.");
+    }
+  }
+
+  validaCadastro() {
+    this.cleanUp();
+    this.validaEmail();
+
+    if (this.body.password.length < 8 || this.body.password.length > 20) {
+      this.errors.push("A senha precisa ter entre 8 e 20 caracteres.");
+    }
+  }
+
+  async login() {
+    this.validaLogin();
+
+    if (this.errors.length > 0) return;
+
+    this.user = await LoginModel.findOne({
+      email: this.body.email,
+    });
+
+    if (!this.user) {
+      this.errors.push("E-mail ou senha inválidos.");
       return;
     }
 
-    if(!bcryptjs.compareSync(this.body.password, this.user.password)) {
-      this.errors.push('Senha inválida');
+    const senhaValida = await bcryptjs.compare(
+      this.body.password,
+      this.user.password,
+    );
+
+    if (!senhaValida) {
+      this.errors.push("E-mail ou senha inválidos.");
       this.user = null;
-      return;
     }
   }
 
   async register() {
-    this.valida();
-    if(this.errors.length > 0) return;
+    this.validaCadastro();
 
-    await this.userExists();
+    if (this.errors.length > 0) return;
 
-    if(this.errors.length > 0) return;
-
-    const salt = bcryptjs.genSaltSync();
-    this.body.password = bcryptjs.hashSync(this.body.password, salt);
-
-    this.user = await LoginModel.create(this.body);
-  }
-
-  async userExists() {
-    this.user = await LoginModel.findOne({ email: this.body.email });
-    if(this.user) this.errors.push('Usuário já existe.');
-  }
-
-  valida() {
-    this.cleanUp();
-
-    // Validação
-    // O e-mail precisa ser um válido
-    if(!validator.isEmail(this.body.email)) this.errors.push('E-mail inválido');
-
-    // A senha precisa passar pelos critérios de criação
-    if(this.body.password.length < 3 || this.body.password.length > 20) {
-      this.errors.push('A senha precisa ter entre 3 e 20 caracteres.');
-    }
-  }
-
-  cleanUp() {
-    for(const key in this.body) {
-      if(typeof this.body[key] !== 'string') {
-        this.body[key] = '';
-      }
-    }
-
-    this.body = {
+    const usuarioExistente = await LoginModel.findOne({
       email: this.body.email,
-      password: this.body.password
-    };
+    });
+
+    if (usuarioExistente) {
+      this.errors.push("Usuário já existe.");
+      return;
+    }
+
+    const salt = await bcryptjs.genSalt(12);
+
+    this.body.password = await bcryptjs.hash(this.body.password, salt);
+
+    try {
+      this.user = await LoginModel.create(this.body);
+    } catch (e) {
+      if (e.code === 11000) {
+        this.errors.push("Usuário já existe.");
+        return;
+      }
+
+      throw e;
+    }
   }
 }
 

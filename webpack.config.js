@@ -1,47 +1,51 @@
-const path = require('path');
+const path = require("path");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
-  mode: 'development',
+  mode: "development",
 
-  entry: './frontend/main.js',
+  entry: "./frontend/main.js",
 
   output: {
-    path: path.resolve(__dirname, 'public', 'assets', 'js'),
-    filename: 'bundle.js',
-    publicPath: '/assets/js/'
+    path: path.resolve(__dirname, "public", "assets", "js"),
+    filename: "bundle.js",
+    publicPath: "/assets/js/",
   },
 
   module: {
     rules: [
       {
-  test: /\.js$/,
-  exclude: /node_modules/,
-  use: {
-    loader: 'babel-loader'
-  }
-},
+        test: /\.js$/,
+        exclude: /node_modules/,
+        use: {
+          loader: "babel-loader",
+        },
+      },
 
       {
         test: /\.css$/,
-        use: [
-          'style-loader',
-          'css-loader'
-        ]
+        use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
 
       {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
-        type: 'asset/resource',
+        type: "asset/resource",
         generator: {
-          filename: '../img/[name][ext]'
-        }
-      }
-    ]
+          filename: "../img/[name][ext]",
+        },
+      },
+    ],
   },
+
+  plugins: [
+    new MiniCssExtractPlugin({
+      filename: "../css/[name].css",
+    }),
+  ],
 
   resolve: {
-    extensions: ['.js']
+    extensions: [".js"],
   },
 
-  devtool: 'source-map'
+  devtool: "source-map",
 };

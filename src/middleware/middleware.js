@@ -10,13 +10,13 @@ exports.testandoMiddleware = (req, res, next) => {
 };
 
 exports.checkCsrfError = (err, req, res, next) => {
-  if (err) {
-    console.log("ERRO CSRF:", err);
+  if (err.code === "EBADCSRFTOKEN") {
+    console.log("Erro de validação CSRF:", err.message);
     res.locals.user = req.session ? req.session.user : null;
-    return res.render("404");
+    return res.status(403).render("404");
   }
 
-  next();
+  next(err);
 };
 
 exports.csrfMiddleware = (req, res, next) => {
