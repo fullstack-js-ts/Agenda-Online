@@ -4,7 +4,7 @@ Aplicação web de gerenciamento de contatos, desenvolvida durante o curso de Ja
 
 ## Status do projeto
 
-**Concluído e hospedado**, com melhorias contínuas no código e na segurança.
+**Concluído e hospedado**, com melhorias contínuas no código, na arquitetura e na segurança.
 
 Projeto originalmente desenvolvido durante o curso e posteriormente atualizado, modernizado e migrado para infraestrutura própria na Microsoft Azure.
 
@@ -17,7 +17,7 @@ Projeto originalmente desenvolvido durante o curso e posteriormente atualizado, 
 - **Empacotamento:** Webpack e Babel
 - **Autenticação:** bcryptjs
 - **Gerenciamento de sessões:** Express Session e Connect Mongo
-- **Segurança:** Helmet, proteção CSRF e validação de dados
+- **Segurança:** Helmet, csrf-sync e validação de dados
 - **Servidor web:** Nginx
 - **Gerenciador de processos:** PM2
 - **Infraestrutura:** Microsoft Azure
@@ -45,8 +45,19 @@ Foram implementadas melhorias de segurança, incluindo:
 - Cookies de sessão com configurações de segurança.
 - Controle de acesso aos contatos por proprietário.
 - Proteção das operações de edição e exclusão.
+- Proteção CSRF com csrf-sync.
 - Cabeçalhos de segurança HTTP com Helmet.
 - Configuração de Content Security Policy (CSP).
+
+### Auditoria de dependências
+
+Após a revisão e atualização das dependências:
+
+- Remoção de pacotes desnecessários e vulneráveis.
+- Substituição do csurf por csrf-sync.
+- Substituição do Nodemon pelo recurso nativo `node --watch`.
+- Remoção do @babel/cli, mantendo Babel integrado ao Webpack.
+- Resultado final do `npm audit`: **zero vulnerabilidades encontradas**.
 
 ## Hospedagem
 
@@ -61,6 +72,8 @@ Aplicação hospedada em servidor Ubuntu na Microsoft Azure, utilizando:
 ## Acesso ao projeto
 
 **Aplicação online:** https://agenda.magnovgomes.me/
+
+**Repositório GitHub:** https://github.com/udemy-web-fullstack/ProjAgenda-MV-Linux
 
 ## Autor
 
