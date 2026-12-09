@@ -86,7 +86,7 @@ Contato.prototype.edit = async function (id, usuarioId) {
   this.contato = await ContatoModel.findOneAndUpdate(
     { _id: id, usuario: usuarioId },
     { $set: this.body },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
 };
 
