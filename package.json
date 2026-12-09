@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server.js --ignore public --ignore frontend",
+    "start": "node --watch server.js",
     "dev": "webpack -w"
   },
   "repository": {
@@ -24,7 +24,7 @@
     "connect-flash": "^0.1.1",
     "connect-mongo": "^6.0.0",
     "core-js": "^3.49.0",
-    "csurf": "^1.11.0",
+    "csrf-sync": "^4.2.1",
     "dotenv": "^17.4.2",
     "ejs": "^5.0.2",
     "express": "^5.2.1",
@@ -35,13 +35,11 @@
     "validator": "^13.15.35"
   },
   "devDependencies": {
-    "@babel/cli": "^7.28.6",
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.2",
     "babel-loader": "^10.1.1",
     "css-loader": "^7.1.4",
     "mini-css-extract-plugin": "^2.10.2",
-    "nodemon": "^3.1.14",
     "style-loader": "^4.0.0",
     "webpack": "^5.106.1",
     "webpack-cli": "^7.0.2"

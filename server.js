@@ -13,7 +13,7 @@ const flash = require("connect-flash");
 const routes = require("./routes");
 const path = require("path");
 const helmet = require("helmet");
-const csrf = require("csurf");
+const { csrfSync } = require("csrf-sync");
 
 const {
   middlewareGlobal,
@@ -85,7 +85,12 @@ app.set("views", path.resolve(__dirname, "src", "views"));
 app.set("view engine", "ejs");
 
 // Proteção CSRF
-app.use(csrf());
+// Proteção CSRF
+const { csrfSynchronisedProtection } = csrfSync({
+  getTokenFromRequest: (req) => req.body?._csrf ?? req.headers["x-csrf-token"],
+});
+
+app.use(csrfSynchronisedProtection);
 
 // Meus próprios middlewares
 app.use(middlewareGlobal);
